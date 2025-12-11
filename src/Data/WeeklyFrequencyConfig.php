@@ -2,6 +2,7 @@
 
 namespace Zap\Data;
 
+use Zap\Helper\DateHelper;
 use Zap\Models\Schedule;
 
 /**
@@ -37,18 +38,7 @@ class WeeklyFrequencyConfig extends FrequencyConfig
     public function shouldCreateRecurringInstance(Schedule $schedule, \Carbon\CarbonInterface $date): bool
     {
         $allowedDays = ! empty($this->days) ? $this->days : ['monday'];
-        $allowedDayNumbers = array_map(function ($day) {
-            return match (strtolower($day)) {
-                'sunday' => 0,
-                'monday' => 1,
-                'tuesday' => 2,
-                'wednesday' => 3,
-                'thursday' => 4,
-                'friday' => 5,
-                'saturday' => 6,
-                default => 1, // Default to Monday
-            };
-        }, $allowedDays);
+        $allowedDayNumbers = DateHelper::getDayNumbers($allowedDays);
 
         return in_array($date->dayOfWeek, $allowedDayNumbers);
     }
@@ -57,19 +47,7 @@ class WeeklyFrequencyConfig extends FrequencyConfig
     {
         $next = $current->copy()->addDay();
 
-        // Convert day names to numbers (0 = Sunday, 1 = Monday, etc.)
-        $allowedDayNumbers = array_map(function ($day) {
-            return match (strtolower($day)) {
-                'sunday' => 0,
-                'monday' => 1,
-                'tuesday' => 2,
-                'wednesday' => 3,
-                'thursday' => 4,
-                'friday' => 5,
-                'saturday' => 6,
-                default => 1, // Default to Monday
-            };
-        }, $allowedDays);
+        $allowedDayNumbers = DateHelper::getDayNumbers($allowedDays);
 
         // Find the next allowed day
         while (! in_array($next->dayOfWeek, $allowedDayNumbers)) {
