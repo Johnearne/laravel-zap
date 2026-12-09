@@ -357,3 +357,10 @@ Include your OS, version and reproduction steps when reporting bugs.
 ## License
 [![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 > Watch the repo to receive release notifications.
+
+
+## 💬 Where to talk
+- Bug → Issues
+- Feature request / idea → Discussions
+## 📄 License
+MIT
