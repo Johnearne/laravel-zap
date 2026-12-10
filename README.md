@@ -364,3 +364,22 @@ Include your OS, version and reproduction steps when reporting bugs.
 - Feature request / idea → Discussions
 ## 📄 License
 MIT
+
+
+## Contribution Stats
+
+```
+📊 Last 30 days
+├── PRs opened: 47
+├── PRs merged: 42 (89%)
+├── Issues filed: 23
+├── Issues resolved: 19 (83%)
+└── Active contributors: 12
+
+🏆 Top contributors (90 days)
+1. @Johnearne — 14 merged PRs
+2. @dev42 — 9 merged PRs
+3. @open-source — 7 merged PRs
+```
+
+Join them! Start with a [good first issue](https://github.com/Johnearne/laravel-zap/issues?q=label%3A%22good+first+issue%22).
